@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hybrid Incident Response Agent | AI Cybersecurity System</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#08122f;
+    color:white;
+    padding:20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.card{
+    background:#1c2b48;
+    padding:25px;
+    border-radius:18px;
+    margin-bottom:22px;
+    box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+
+.hero{
+    text-align:center;
+    padding:50px;
+}
+
+.hero p{
+    color:#cbd5e1;
+    margin:15px 0;
+}
+
+.btn{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.btn:hover{
+    background:#1d4ed8;
+}
+
+textarea{
+    width:100%;
+    height:120px;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    margin:20px 0;
+    background:#37475f;
+    color:white;
+    resize:vertical;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+
+.feature{
+    background:#37475f;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.architecture{
+    text-align:center;
+    line-height:2;
+    font-size:18px;
+}
+
+.badge{
+    display:inline-block;
+    padding:8px 15px;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+.critical{
+    background:red;
+}
+
+.high{
+    background:orange;
+}
+
+.medium{
+    background:gold;
+    color:black;
+}
+
+.low{
+    background:green;
+}
+
+ul{
+    margin-top:10px;
+    padding-left:20px;
+}
+
+footer{
+    text-align:center;
+    margin-top:30px;
+    color:#94a3b8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card hero">
+
+        <h1>Hybrid Incident Response Agent</h1>
+
+        <p>
+            AI-Based Cybersecurity Incident Detection and Response System
+        </p>
+
+        <button
+            class="btn"
+            onclick="document.getElementById('logInput').scrollIntoView({behavior:'smooth'})">
+            Start Analysis
+        </button>
+
+        <h2 style="margin-top:20px;">Incident Analyzer</h2>
+
+        <textarea
+            id="logInput"
+            placeholder="Enter incident log...">
+        </textarea>
+
+        <button
+            class="btn"
+            onclick="analyzeIncident()">
+            Analyze Incident
+        </button>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Response Dashboard</h2>
+
+        <br>
+
+        <p>
+            <strong>Detected Incident:</strong>
+            <span id="incident">-</span>
+        </p>
+
+        <br>
+
+        <p>
+            <strong>Severity:</strong>
+            <span id="severity">-</span>
+        </p>
+
+        <br>
+
+        <h3>Response Plan</h3>
+
+        <ul id="actions"></ul>
+
+        <br>
+
+        <h3>Decision Engine Output</h3>
+
+        <p id="decision">-</p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Key Features</h2>
+
+        <br>
+
+        <div class="grid">
+
+            <div class="feature">
+                Incident Detection
+            </div>
+
+            <div class="feature">
+                Severity Analysis
+            </div>
+
+            <div class="feature">
+                Response Planning
+            </div>
+
+            <div class="feature">
+                Decision Engine
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>System Architecture</h2>
+
+        <br>
+
+        <div class="architecture">
+
+            Logs / Events
+            <br>↓<br>
+
+            Detection Engine
+            <br>↓<br>
+
+            Reasoning Engine
+            <br>↓<br>
+
+            Planning Engine
+            <br>↓<br>
+
+            Decision Engine
+            <br>↓<br>
+
+            Automated Response
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Threat Statistics</h2>
+
+        <br>
+
+        <p>Malware ████████ 40%</p>
+        <p>Phishing ██████ 30%</p>
+        <p>DDoS ████ 20%</p>
+        <p>Unauthorized Access ██ 10%</p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>About Project</h2>
+
+        <br>
+
+        <p>
+            This project detects cybersecurity incidents,
+            analyzes severity levels,
+            generates response plans,
+            and recommends response actions automatically.
+        </p>
+
+    </div>
+
+    <footer>
+        Hybrid Incident Response Agent © 2026
+    </footer>
+
+</div>
+
+<script>
+
+const incidentRules = {
+
+    malware:{
+        severity:"High",
+        actions:[
+            "Isolate infected system",
+            "Run antivirus scan",
+            "Block malicious IP",
+            "Notify security team"
+        ]
+    },
+
+    phishing:{
+        severity:"Medium",
+        actions:[
+            "Block phishing email",
+            "Reset affected passwords",
+            "Warn employees",
+            "Enable email filtering"
+        ]
+    },
+
+    ddos:{
+        severity:"Critical",
+        actions:[
+            "Enable traffic filtering",
+            "Block attacker IPs",
+            "Activate backup servers",
+            "Notify ISP"
+        ]
+    },
+
+    unauthorized_access:{
+        severity:"High",
+        actions:[
+            "Lock compromised account",
+            "Review login logs",
+            "Enable MFA",
+            "Notify administrator"
+        ]
+    }
+
+};
+
+function analyzeIncident(){
+
+    const log =
+        document.getElementById("logInput")
+        .value
+        .toLowerCase()
+        .trim();
+
+    let incident = "normal";
+
+    if(
+        log.includes("virus") ||
+        log.includes("trojan") ||
+        log.includes("malware") ||
+        log.includes("ransomware")
+    ){
+        incident = "malware";
+    }
+
+    else if(
+        log.includes("phishing") ||
+        log.includes("fake email") ||
+        log.includes("credential theft")
+    ){
+        incident = "phishing";
+    }
+
+    else if(
+        log.includes("ddos") ||
+        log.includes("high traffic") ||
+        log.includes("packet flood")
+    ){
+        incident = "ddos";
+    }
+
+    else if(
+        log.includes("unauthorized") ||
+        log.includes("failed login") ||
+        log.includes("unknown login")
+    ){
+        incident = "unauthorized_access";
+    }
+
+    const incidentText =
+        document.getElementById("incident");
+
+    const severityText =
+        document.getElementById("severity");
+
+    const actionsList =
+        document.getElementById("actions");
+
+    const decisionText =
+        document.getElementById("decision");
+
+    actionsList.innerHTML = "";
+
+    if(incident === "normal"){
+
+        incidentText.textContent =
+            "No Threat Detected";
+
+        severityText.innerHTML =
+            '<span class="badge low">LOW</span>';
+
+        decisionText.textContent =
+            "Monitor System";
+
+        return;
+    }
+
+    const data = incidentRules[incident];
+
+    incidentText.textContent =
+        incident.replace("_"," ");
+
+    severityText.innerHTML =
+        `<span class="badge ${
+            data.severity==="Critical"
+            ? "critical"
+            : data.severity==="High"
+            ? "high"
+            : "medium"
+        }">${data.severity}</span>`;
+
+    data.actions.forEach(action => {
+
+        const li =
+            document.createElement("li");
+
+        li.textContent = action;
+
+        actionsList.appendChild(li);
+
+    });
+
+    decisionText.textContent =
+        data.actions[0];
+}
+
+</script>
+
+</body>
+</html>
